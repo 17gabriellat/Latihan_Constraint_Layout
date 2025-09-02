@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/headerSection"
+    android:layout_width="match_parent"
+    android:layout_height="160dp"
+    android:background="@drawable/bg_svg">
+
+    <TextView
+        android:id="@+id/tvFlashSale"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Flash Sale"
+        android:textColor="@android:color/black"
+        android:textStyle="bold"
+        android:textSize="22sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="32dp"/>
+
+    <!-- Choose Your Discount -->
+    <TextView
+        android:id="@+id/tvChooseYourDiscount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Choose Your Discount"
+        android:textColor="@android:color/black"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="@id/tvFlashSale"
+        app:layout_constraintTop_toBottomOf="@id/tvFlashSale"
+        android:layout_marginTop="4dp"/>
+
+    <!-- Timer Icon -->
+    <ImageView
+        android:id="@+id/imgTimer"
+        android:layout_width="25dp"
+        android:layout_height="25dp"
+        android:layout_marginEnd="6dp"
+        android:contentDescription="timer icon"
+        android:src="@drawable/ic_timer"
+        app:layout_constraintBottom_toBottomOf="@+id/tvFlashSale"
+        app:layout_constraintEnd_toStartOf="@id/tvBoxHour"
+        app:layout_constraintTop_toTopOf="@id/tvFlashSale" />
+
+    <!-- Kotak Jam -->
+    <TextView
+        android:id="@+id/tvBoxHour"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="00"
+        android:textStyle="bold"
+        android:textColor="@android:color/black"
+        android:background="@drawable/bg_timer_box"
+        android:padding="6dp"
+        app:layout_constraintTop_toTopOf="@id/tvFlashSale"
+        app:layout_constraintEnd_toStartOf="@id/tvBoxMinute"
+        android:layout_marginEnd="4dp"/>
+
+    <!-- Kotak Menit -->
+    <TextView
+        android:id="@+id/tvBoxMinute"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="36"
+        android:textStyle="bold"
+        android:textColor="@android:color/black"
+        android:background="@drawable/bg_timer_box"
+        android:padding="6dp"
+        app:layout_constraintTop_toTopOf="@id/tvFlashSale"
+        app:layout_constraintEnd_toStartOf="@id/tvBoxSecond"
+        android:layout_marginEnd="4dp"/>
+
+    <!-- Kotak Detik -->
+    <TextView
+        android:id="@+id/tvBoxSecond"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="58"
+        android:textStyle="bold"
+        android:textColor="@android:color/black"
+        android:background="@drawable/bg_timer_box"
+        android:padding="6dp"
+        app:layout_constraintTop_toTopOf="@id/tvFlashSale"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="16dp"/>
+
+    <!-- Container diskon -->
+    <View
+        android:id="@+id/discountTabBg"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bg_discount_tab_container"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvChooseYourDiscount" />
+
+    <!-- Tab: All -->
+    <TextView
+        android:id="@+id/tabAll"
+        style="@style/DiscountTabText"
+        android:layout_width="0dp"
+        android:layout_marginStart="8dp"
+        android:background="@android:color/transparent"
+        android:gravity="center"
+        android:text="All"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/discountTabBg"
+        app:layout_constraintEnd_toStartOf="@id/tab10"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/discountTabBg" />
+
+    <!-- Tab: 10% -->
+    <TextView
+        android:id="@+id/tab10"
+        style="@style/DiscountTabText"
+        android:text="10%"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:background="@android:color/transparent"
+        android:layout_width="0dp"
+        app:layout_constraintTop_toTopOf="@id/discountTabBg"
+        app:layout_constraintBottom_toBottomOf="@id/discountTabBg"
+        app:layout_constraintStart_toEndOf="@id/tabAll"
+        app:layout_constraintEnd_toStartOf="@id/tab20"
+        app:layout_constraintHorizontal_weight="1"/>
+
+    <!-- Tab: 20% (aktif) -->
+    <TextView
+        android:id="@+id/tab20"
+        style="@style/DiscountTabTextActive"
+        android:text="20%"
+        android:textStyle="bold"
+        android:background="@android:color/transparent"
+        android:gravity="center"
+        android:layout_width="0dp"
+        app:layout_constraintTop_toTopOf="@id/discountTabBg"
+        app:layout_constraintBottom_toBottomOf="@id/discountTabBg"
+        app:layout_constraintStart_toEndOf="@id/tab10"
+        app:layout_constraintEnd_toStartOf="@id/tab30"
+        app:layout_constraintHorizontal_weight="1"/>
+
+    <!-- Tab: 30% -->
+    <TextView
+        android:id="@+id/tab30"
+        style="@style/DiscountTabText"
+        android:text="30%"
+        android:background="@android:color/transparent"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_width="0dp"
+        app:layout_constraintTop_toTopOf="@id/discountTabBg"
+        app:layout_constraintBottom_toBottomOf="@id/discountTabBg"
+        app:layout_constraintStart_toEndOf="@id/tab20"
+        app:layout_constraintEnd_toStartOf="@id/tab40"
+        app:layout_constraintHorizontal_weight="1"/>
+
+    <!-- Tab: 40% -->
+    <TextView
+        android:id="@+id/tab40"
+        style="@style/DiscountTabText"
+        android:text="40%"
+        android:background="@android:color/transparent"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_width="0dp"
+        app:layout_constraintTop_toTopOf="@id/discountTabBg"
+        app:layout_constraintBottom_toBottomOf="@id/discountTabBg"
+        app:layout_constraintStart_toEndOf="@id/tab30"
+        app:layout_constraintEnd_toStartOf="@id/tab50"
+        app:layout_constraintHorizontal_weight="1"/>
+
+    <!-- Tab: 50% -->
+    <TextView
+        android:id="@+id/tab50"
+        style="@style/DiscountTabText"
+        android:layout_width="0dp"
+        android:layout_marginEnd="8dp"
+        android:background="@android:color/transparent"
+        android:gravity="center"
+        android:text="50%"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/discountTabBg"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintStart_toEndOf="@id/tab40"
+        app:layout_constraintTop_toTopOf="@id/discountTabBg" />
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
